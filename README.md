@@ -5,5 +5,13 @@ These are my configuration files for different programs.
  * home - files and config directories that go into $HOME
  * etc  - files and dirs on /etc
 
-##3) Author
+##3) After install
+ * Packages: neovim (0.12+), fzf, ripgrep, tree-sitter-cli, gcc, zram-generator, earlyoom, systembus-notify, dunst, rofi, flameshot.
+ * Neovim installs its plugins on first start (`nvim --headless +qa`). Per-project LSP settings go in the untracked
+   `~/.config/nvim/lua/project_lsp_settings.lua` (see the `.example` file next to it).
+ * Machine-local zsh settings go in the untracked `~/.zshrc.local`.
+ * After copying the docker slice: `sudo systemctl daemon-reload && sudo systemctl restart docker`.
+ * `sudo systemctl enable --now earlyoom`.
+
+##4) Author
 Elias Tandel Barrionovo \<elias 'dot' tandel 'at' gmail 'dot' com\>

@@ -1,0 +1,4 @@
+[Slice]
+CPUWeight=20
+MemoryHigh=8G
+MemoryMax=10G
