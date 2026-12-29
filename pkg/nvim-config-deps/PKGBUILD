@@ -1,0 +1,24 @@
+# Metapackage: system packages needed by home/.config/nvim.
+# Install: cd pkg/nvim-config-deps && makepkg -si
+pkgname=nvim-config-deps
+pkgver=1
+pkgrel=1
+pkgdesc="Dependencies for my Neovim config (vim.pack, fzf-lua, nvim-treesitter, LSP)"
+arch=('any')
+license=('MIT')
+depends=(
+  'neovim>=0.12'     # vim.pack
+  'git'              # vim.pack clones plugins
+  'fzf'              # fzf-lua
+  'ripgrep'          # fzf-lua live_grep / grep_cword / file list
+  'tree-sitter-cli'  # nvim-treesitter (main) compiles parsers
+  'gcc'              # parser compilation
+)
+optdepends=(
+  'fd: faster file list in fzf-lua'
+  'gopls: Go LSP'
+  'pyright: Python LSP'
+  'typescript-language-server: TypeScript/JavaScript LSP'
+  'rust-analyzer: Rust LSP'
+  'dhall-lsp-server: Dhall LSP'
+)

@@ -6,7 +6,8 @@ These are my configuration files for different programs.
  * etc  - files and dirs on /etc
 
 ##3) After install
- * Packages: neovim (0.12+), fzf, ripgrep, tree-sitter-cli, gcc, zram-generator, earlyoom, systembus-notify, dunst, rofi, flameshot.
+ * Neovim deps: `cd pkg/nvim-config-deps && makepkg -si` (metapackage; LSP servers are optdepends).
+ * Other packages: zram-generator, earlyoom, systembus-notify, dunst, rofi, flameshot.
  * Neovim installs its plugins on first start (`nvim --headless +qa`). Per-project LSP settings go in the untracked
    `~/.config/nvim/lua/project_lsp_settings.lua` (see the `.example` file next to it).
  * Machine-local zsh settings go in the untracked `~/.zshrc.local`.
