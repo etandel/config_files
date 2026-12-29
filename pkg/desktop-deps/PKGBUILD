@@ -1,0 +1,35 @@
+# Metapackage: i3 session and the utilities used by home/.config/i3/config,
+# home/.config/i3status/config, home/.xinitrc and home/.zshrc.
+# Install: cd pkg/desktop-deps && makepkg -si
+# Not included: oh-my-zsh (install it into ~/.oh-my-zsh with its own script).
+pkgname=desktop-deps
+pkgver=1
+pkgrel=1
+pkgdesc="i3 desktop and the utilities used by my dotfiles"
+arch=('any')
+license=('MIT')
+depends=(
+  # X session (.xinitrc)
+  'xorg-xrandr' 'xorg-xrdb'
+  # i3
+  'i3-wm' 'i3status'
+  'i3lock' 'xss-lock'   # lock on suspend, $mod+Escape
+  'xorg-xsetroot'       # background colour
+  'dunst' 'libnotify'   # notifications, dunstctl, notify-send
+  'rofi'                # $mod+space launcher
+  'pass' 'dmenu' 'xdotool'  # $mod+Shift+p passmenu --type
+  'flameshot'           # Print screenshots
+  'libpulse' 'pavucontrol'  # pactl volume keys, pavucontrol scratchpad
+  'xorg-xbacklight'     # brightness keys
+  'alacritty'           # i3-sensible-terminal
+  # shell (.zshrc)
+  'zsh'
+  'bat'                 # MANPAGER
+  'iwd'                 # switch-network (iwctl)
+)
+optdepends=(
+  'xorg-xinit: startx with home/.xinitrc (not needed with a display manager)'
+  'ttf-dejavu: a monospace font for the i3 bar and titles'
+  'neovide: $mod+Shift+n and the ndvim alias'
+  'firefox: $mod+Shift+Return'
+)
