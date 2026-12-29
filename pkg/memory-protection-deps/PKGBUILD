@@ -1,0 +1,19 @@
+# Metapackage: zram swap + earlyoom (protection against OOM freezes).
+# Install: cd pkg/memory-protection-deps && makepkg -si
+# Then copy the configs from this repo (earlyoom owns /etc/default/earlyoom, so a
+# package cannot ship it):
+#   sudo cp etc/systemd/zram-generator.conf /etc/systemd/
+#   sudo cp etc/default/earlyoom /etc/default/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now earlyoom
+#   reboot (or: sudo systemctl start systemd-zram-setup@zram0)
+pkgname=memory-protection-deps
+pkgver=1
+pkgrel=1
+pkgdesc="zram swap and earlyoom, used by etc/systemd/zram-generator.conf and etc/default/earlyoom"
+arch=('any')
+license=('MIT')
+depends=(
+  'zram-generator'    # zram0 from etc/systemd/zram-generator.conf
+  'earlyoom'          # etc/default/earlyoom
+  'systembus-notify'  # desktop notifications for earlyoom -n (started from i3 config)
+)
