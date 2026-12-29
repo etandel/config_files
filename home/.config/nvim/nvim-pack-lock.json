@@ -1,0 +1,57 @@
+{
+  "plugins": {
+    "coq.artifacts": {
+      "rev": "d545035d06408f2d68cd03bc401425e42c298fc4",
+      "src": "https://github.com/ms-jpq/coq.artifacts",
+      "version": "'artifacts'"
+    },
+    "coq.thirdparty": {
+      "rev": "6664bb1b063e6682317ce739077e7f18f6fcb23b",
+      "src": "https://github.com/ms-jpq/coq.thirdparty",
+      "version": "'3p'"
+    },
+    "coq_nvim": {
+      "rev": "fae0c35a40af1edd70099f3da384d08013b2b411",
+      "src": "https://github.com/ms-jpq/coq_nvim",
+      "version": "'coq'"
+    },
+    "emmet-vim": {
+      "rev": "92ef2f74f4093edc99db5e9e4cf7e40116a85bd6",
+      "src": "https://github.com/mattn/emmet-vim"
+    },
+    "fzf-lua": {
+      "rev": "eabc3960f3b6748f4d799ab7d5774538b5150f4c",
+      "src": "https://github.com/ibhagwan/fzf-lua"
+    },
+    "nerdtree": {
+      "rev": "690d061b591525890f1471c6675bcb5bdc8cdff9",
+      "src": "https://github.com/scrooloose/nerdtree"
+    },
+    "nvim-lspconfig": {
+      "rev": "69e09c3172550c5c345ebdde6e57e9967733c0d9",
+      "src": "https://github.com/neovim/nvim-lspconfig"
+    },
+    "nvim-treesitter": {
+      "rev": "0ea9b65612c28ea189430686c57c37df9b0b9551",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter",
+      "version": "'main'"
+    },
+    "nvim-treesitter-textobjects": {
+      "rev": "34c0fd669f59b4e4f3d5d0e35989007cce9d7a4c",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
+      "version": "'main'"
+    },
+    "pest.vim": {
+      "rev": "60cae7ea1beb644ed40081a3ec213ea9061aba09",
+      "src": "https://github.com/pest-parser/pest.vim"
+    },
+    "sonokai": {
+      "rev": "87b181cdf2041bf996d74eb392307bd1b631cdbf",
+      "src": "https://github.com/sainnhe/sonokai"
+    },
+    "vim-surround": {
+      "rev": "3d188ed2113431cf8dac77be61b842acb64433d9",
+      "src": "https://github.com/tpope/vim-surround"
+    }
+  }
+}
