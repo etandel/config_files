@@ -26,29 +26,20 @@ ASDF_DIR='/opt/asdf-vm'
 
 WORKON_HOME=$HOME/.virtualenvs
 
-#export GOPATH="$HOME/go"
 export PYENV_ROOT="$HOME/proj/pyenv"
-[[ -s "$HOME/.gvm/scripts/gvm" ]] && source "$HOME/.gvm/scripts/gvm"
+#[[ -s "$HOME/.gvm/scripts/gvm" ]] && source "$HOME/.gvm/scripts/gvm"
 
-export PATH="$HOME/.local/share/gem/ruby/2.7.0/bin:$HOME/.poetry/bin:$HOME/.cargo/bin:$HOME/.gvm/bin:$PYENV_ROOT/shims:$HOME/.local/bin:/usr/local/bin:/usr/games:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin:"
+export PATH="$HOME/go/bin:$HOME/.yarn/bin:$HOME/.local/share/gem/ruby/2.7.0/bin:$HOME/.poetry/bin:$HOME/.cargo/bin:$PYENV_ROOT/shims:$HOME/.local/bin:/usr/local/bin:/usr/games:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin:"
 
 plugins=(
     archlinux
     git
-    python
-    pip
-    pyenv
-    rust
     golang
     kubectl
-    helm
-    terraform
     aws
     docker
     docker-compose
-    mix
     pass
-    asdf
 )
 
 source $ZSH/oh-my-zsh.sh
@@ -65,7 +56,7 @@ export PAGER='less'
 export LESS='--RAW-CONTROL-CHARS --quit-if-one-screen'
 
 # use bat as man colorizer if it is installed
-command -v bat >/dev/null 2>&1 && export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+command -v bat >/dev/null 2>&1 && export MANPAGER="sh -c 'col -bx | bat -l man -p'" && export MANROFFOPT='-c'
 
 export NOOUT='/dev/null'
 
@@ -86,7 +77,7 @@ alias untar="tar xvf"
 
 alias vim=nvim
 
-alias ndvim="neovide --maximized"
+alias ndvim="neovide --fork --maximized"
 
 alias -g -- '--foda-se=--force'
 
@@ -123,7 +114,7 @@ xghfortune(){
 
 git-delete() {
     git branch -d "$@" &&  \
-        echo "$@" | xargs -n 1 git push --delete origin &&
+        echo "$@" | xargs -n 1 git push --delete origin
 }
 
 git-delete-all-merged() {
@@ -134,6 +125,10 @@ git-delete-all-merged() {
     git-delete ${=branches}
 
     git remote prune origin
+}
+
+git-worktree-rm() {
+    git worktree remove "$1" && git branch -d "$1"
 }
 
 
@@ -196,6 +191,30 @@ pass-pull() {
     pass git pull origin
 }
 
+# shows first occurrence of field name $2 in pass file $1.
+# if field is not passed, shows pwd
+pass-show-field() {
+    pass show "$1" | grep -F "$2" | head -n1 | cut -d: -f2 | tr -d '\n'
+}
+
+# sends urgent notification via notify-send.
+# message is at $1 and interval in seconds at $2 (defaults to 5 min)
+remindmeto() {
+    local msg="${1:?usage: remind \"message\" [interval_seconds]}"
+    local interval="${2:-300}"
+    while true; do
+        notify-send -u critical "Reminder" "$msg"
+        sleep "$interval"
+    done
+}
+
+switch-network() {
+    iwctl station wlan0 scan && \
+        while ! iwctl station wlan0 connect "$1"; do
+            sleep 1
+        done
+}
+
 
 alrm() {
   ( \speaker-test --frequency $1 --test sine )&
@@ -204,19 +223,48 @@ alrm() {
   \kill -9 $pid
 }
 
+go-fmt() {
+    gofmt -s -w **/*.go
+}
+
+pass-get-field() {
+    local filename="$1"
+    local field="$2"
+    pass show "$filename" | \
+        if [[ "$field" = 'pwd' ]] || [[ -z $field ]] ; then
+            head -n 1
+        else
+            grep -F "$field" | cut -d: -f2
+        fi | \
+        tr -d '\n'
+}
+
+kebab2camel() {
+    sed --regexp-extended 's/-(\w)/\U\1/g'
+}
+
+heavy() { systemd-run --user --scope -p MemoryHigh=10G -p MemoryMax=12G -p CPUWeight=20 -- "$@"; }
+
+paqo() {
+    name=$1
+    shift
+    pacman -Qo `which "$name"` $@
+}
+
+paqi() {
+    pacman -Qi $(paqo "$1" --quiet)
+}
 
 # don't let python create __pycache__ or pyc files
 export PYTHONDONTWRITEBYTECODE=1
 
 #source ~/proj/luarocks-venv/lvenv.sh
 
-
-# gvm
-[[ -s "/home/etandel/.gvm/scripts/gvm" ]] && source "/home/etandel/.gvm/scripts/gvm"
+# ssh-agent socket env var
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 
 # ---- Beginning of project stuff ----
 
-FRAMENRC="$HOME/framen/src/framenrc.zsh"
-[[ -s "$FRAMENRC" ]] && source "$FRAMENRC"
+[[ -s "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
 
 # ---- End of project stuff ----
