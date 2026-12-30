@@ -9,6 +9,8 @@ These are my configuration files for different programs.
  * Neovim deps: `cd pkg/nvim-config-deps && makepkg -si` (metapackage; LSP servers are optdepends).
  * zram + earlyoom: `cd pkg/memory-protection-deps && makepkg -si`, then copy the configs (steps in its PKGBUILD).
  * i3 desktop and utilities: `cd pkg/desktop-deps && makepkg -si` (oh-my-zsh is not packaged; install it separately).
+ * GPU stack (Intel display + NVIDIA MX230 PRIME offload): `cd pkg/gpu-deps && makepkg -si`; the nvidia-580xx-*
+   packages come from the AUR, so install them first or use `makepkg -di` (machine-specific, see the PKGBUILD header).
  * Neovim installs its plugins on first start (`nvim --headless +qa`). Per-project LSP settings go in the untracked
    `~/.config/nvim/lua/project_lsp_settings.lua` (see the `.example` file next to it).
  * Machine-local zsh settings go in the untracked `~/.zshrc.local`.

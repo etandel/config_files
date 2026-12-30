@@ -1,0 +1,40 @@
+# Metapackage: the graphics stack for a CometLake-U laptop with an NVIDIA MX230
+# (GP108M, Pascal) on PRIME offload: Intel drives the display, prime-run sends a
+# single process to the dGPU.
+# Install: cd pkg/gpu-deps && makepkg -si
+#
+# MACHINE-SPECIFIC: the nvidia-580xx-* packages are the legacy branch for Pascal,
+# which the 590+/nvidia-open branches dropped. A machine with a newer NVIDIA GPU
+# wants plain 'nvidia'/'nvidia-open' instead, and one with no dGPU wants neither.
+#
+# The nvidia-580xx-* packages are in the AUR, so makepkg cannot resolve them:
+# install them first (`yay -S nvidia-580xx-dkms nvidia-580xx-utils`), or build
+# this with `makepkg -di` to skip the dependency check.
+#
+# Verify after a kernel upgrade:
+#   dkms status                                   # nvidia/<ver>, <kernel>: installed
+#   prime-run glxinfo -B | grep 'OpenGL renderer' # -> NVIDIA GeForce MX230
+pkgname=gpu-deps
+pkgver=1
+pkgrel=1
+pkgdesc="Intel + NVIDIA MX230 PRIME offload stack"
+arch=('any')
+license=('MIT')
+depends=(
+  # NVIDIA MX230 (Pascal) -- legacy 580xx branch, from the AUR
+  'nvidia-580xx-dkms'   # kernel module sources, rebuilt per kernel by DKMS
+  'nvidia-580xx-utils'  # libGLX_nvidia, nvidia-smi, the Vulkan ICD
+  'nvidia-prime'        # prime-run
+  # Without linux-headers every DKMS build fails inside a pacman hook and the
+  # machine boots with no NVIDIA driver, silently. This is the reason this
+  # metapackage exists: pacman now refuses to let the headers be swept away.
+  'linux-headers'
+  # Intel UHD -- drives the display and every external output
+  'mesa'                # OpenGL on the iGPU
+  'vulkan-intel'        # Intel Vulkan ICD; without it Vulkan apps default to
+                        # the dGPU and burn battery
+  'vulkan-icd-loader'   # dispatches between the two ICDs
+  # diagnostics -- listed so an orphan sweep cannot take them
+  'mesa-utils'          # glxinfo
+  'vulkan-tools'        # vulkaninfo
+)
