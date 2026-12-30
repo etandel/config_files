@@ -1,11 +1,25 @@
 # Metapackage: zram swap + earlyoom (protection against OOM freezes).
 # Install: cd pkg/memory-protection-deps && makepkg -si
+# IMPORTANT: disable zswap first. It is a compressed cache in front of a real swap
+# device, so in front of zram it compresses every page twice, into two RAM pools.
+# Add zswap.enabled=0 to the kernel cmdline (GRUB_CMDLINE_LINUX_DEFAULT, then
+# grub-mkconfig -o /boot/grub/grub.cfg), and for the running session:
+#   echo 0 | sudo tee /sys/module/zswap/parameters/enabled
+#
 # Then copy the configs from this repo (earlyoom owns /etc/default/earlyoom, so a
 # package cannot ship it):
 #   sudo cp etc/systemd/zram-generator.conf /etc/systemd/
+#   sudo cp etc/sysctl.d/99-zram.conf /etc/sysctl.d/   # swappiness etc; without it
+#                                                      # swappiness stays at 60 and
+#                                                      # zram is barely used
 #   sudo cp etc/default/earlyoom /etc/default/
-#   sudo systemctl daemon-reload && sudo systemctl enable --now earlyoom
-#   reboot (or: sudo systemctl start systemd-zram-setup@zram0)
+#   sudo systemctl daemon-reload && sudo sysctl --system
+#   sudo systemctl enable --now earlyoom
+#   sudo systemctl start systemd-zram-setup@zram0      # no reboot needed
+#
+# etc/docker/daemon.json sets cgroup-parent for etc/systemd/system/docker-limit.slice.
+# Merge it into whatever daemon.json the machine already has rather than overwriting:
+# the log-driver/log-opts keys there are unrelated and easy to lose.
 pkgname=memory-protection-deps
 pkgver=1
 pkgrel=1
