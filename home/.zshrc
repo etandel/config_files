@@ -24,23 +24,57 @@ HYPHEN_INSENSITIVE="true"
 
 ASDF_DIR='/opt/asdf-vm'
 
-WORKON_HOME=$HOME/.virtualenvs
-
 export PYENV_ROOT="$HOME/proj/pyenv"
 #[[ -s "$HOME/.gvm/scripts/gvm" ]] && source "$HOME/.gvm/scripts/gvm"
 
-export PATH="$HOME/go/bin:$HOME/.yarn/bin:$HOME/.local/share/gem/ruby/2.7.0/bin:$HOME/.poetry/bin:$HOME/.cargo/bin:$PYENV_ROOT/shims:$HOME/.local/bin:/usr/local/bin:/usr/games:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin:"
-
-plugins=(
-    archlinux
-    git
-    golang
-    kubectl
-    aws
-    docker
-    docker-compose
-    pass
+# PATH is assembled from candidates. The (N-/) glob qualifier drops any entry
+# that is not an existing directory, so a machine missing one simply doesn't get
+# it; typeset -U collapses duplicates. zsh keeps $path and $PATH in sync.
+typeset -U path
+path=(
+    $HOME/go/bin
+    $HOME/.yarn/bin
+    $HOME/.cargo/bin
+    $PYENV_ROOT/shims
+    $HOME/.local/bin
+    /opt/flutter/bin
+    /usr/local/bin
+    /usr/games
+    /usr/bin
+    /bin
+    /usr/local/sbin
+    /usr/sbin
+    /sbin
 )
+path=( $^path(N-/) )
+export PATH
+
+# Load an oh-my-zsh plugin only when its tool is installed and the plugin itself
+# exists, so the same file works on every machine. This must come after PATH is
+# built: python, pip and cargo are only found through the shims and ~/.cargo/bin.
+plugins=()
+for _spec in \
+    archlinux:pacman \
+    git:git \
+    python:python3 \
+    pip:pip \
+    pyenv:pyenv \
+    rust:cargo \
+    golang:go \
+    kubectl:kubectl \
+    helm:helm \
+    aws:aws \
+    docker:docker \
+    docker-compose:docker-compose \
+    pass:pass
+do
+    if (( $+commands[${_spec##*:}] )) && \
+       [[ -d $ZSH/plugins/${_spec%%:*} || -d ${ZSH_CUSTOM:-$ZSH/custom}/plugins/${_spec%%:*} ]]
+    then
+        plugins+=( ${_spec%%:*} )
+    fi
+done
+unset _spec
 
 source $ZSH/oh-my-zsh.sh
 
@@ -83,12 +117,15 @@ alias -g -- '--foda-se=--force'
 
 
 # change backlight to $1 * 100
+# brightness as a fraction: chlight .5 -> 50%. No argument prints the current
+# level. brightnessctl goes through logind, so this needs no sudo.
 chlight(){
-    if [[ -n $1 ]]; then
-        local val=$(lua -e "print(math.floor(100 * $1))")
-        sudo tee /sys/class/backlight/intel_backlight/brightness <<< $val
+    if [[ $1 == "max" ]]; then
+        brightnessctl set 100%
+    elif [[ -n $1 ]]; then
+        brightnessctl set "$(lua -e "print(math.floor(100 * $1))")%"
     else
-        cat /sys/class/backlight/intel_backlight/brightness
+        brightnessctl info
     fi
 }
 
@@ -140,14 +177,6 @@ mkpymod () {
 clipclr() {
     echo | clip
     echo | clip -sel prim
-}
-
-switchnetwork() {
-    if netctl list | fgrep '* cell' >/dev/null; then
-        sudo netctl switch-to casa
-    else
-        sudo netctl switch-to cell
-    fi
 }
 
 git-chg-date() {
