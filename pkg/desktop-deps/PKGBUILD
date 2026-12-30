@@ -4,7 +4,7 @@
 # Not included: oh-my-zsh (install it into ~/.oh-my-zsh with its own script).
 pkgname=desktop-deps
 pkgver=1
-pkgrel=1
+pkgrel=2
 pkgdesc="i3 desktop and the utilities used by my dotfiles"
 arch=('any')
 license=('MIT')
