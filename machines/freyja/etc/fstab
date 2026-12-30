@@ -1,0 +1,11 @@
+# /dev/mapper/VolGroup1-root
+UUID=38737685-97dc-490b-bb46-c6fe15f8b181	/         	ext4      	rw,relatime	0 1
+
+# /dev/mapper/VolGroup1-home
+UUID=52964798-333a-4a85-9b36-92c2cb73f013	/home     	ext4      	rw,relatime	0 2
+
+# /dev/nvme0n1p1 LABEL=ESP
+UUID=34B6-3BC0      	/boot     	vfat      	rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,utf8,errors=remount-ro	0 2
+
+/swapfile           	none      	swap      	defaults  	0 0
+

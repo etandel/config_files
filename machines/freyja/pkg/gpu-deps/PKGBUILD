@@ -1,7 +1,7 @@
 # Metapackage: the graphics stack for a CometLake-U laptop with an NVIDIA MX230
 # (GP108M, Pascal) on PRIME offload: Intel drives the display, prime-run sends a
 # single process to the dGPU.
-# Install: cd pkg/gpu-deps && makepkg -si
+# Install: cd machines/freyja/pkg/gpu-deps && makepkg -si
 #
 # MACHINE-SPECIFIC: the nvidia-580xx-* packages are the legacy branch for Pascal,
 # which the 590+/nvidia-open branches dropped. A machine with a newer NVIDIA GPU

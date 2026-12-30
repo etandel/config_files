@@ -1,4 +1,6 @@
 home/.config/nvim/lua/project_lsp_settings.lua
-pkg/*/*.pkg.tar.*
-pkg/*/pkg/
-pkg/*/src/
+
+# makepkg build output, in pkg/ and in machines/<host>/pkg/
+*.pkg.tar.*
+**/pkg/*/pkg/
+**/pkg/*/src/
