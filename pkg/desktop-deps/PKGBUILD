@@ -20,7 +20,10 @@ depends=(
   'pass' 'dmenu' 'xdotool'  # $mod+Shift+p passmenu --type
   'flameshot'           # Print screenshots
   'libpulse' 'pavucontrol'  # pactl volume keys, pavucontrol scratchpad
-  'xorg-xbacklight'     # brightness keys
+  # brightness keys. Not xorg-xbacklight: it drives the RandR Backlight property,
+  # which the modesetting DDX does not export, so it silently does nothing.
+  # brightnessctl writes /sys/class/backlight directly.
+  'brightnessctl'
   'alacritty'           # i3-sensible-terminal
   # shell (.zshrc)
   'zsh'
