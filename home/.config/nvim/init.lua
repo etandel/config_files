@@ -78,6 +78,49 @@ end
 vim.keymap.set("i", "<Tab>", function() return vim.fn.pumvisible() == 1 and "<C-n>" or "<Tab>" end, { expr = true })
 vim.keymap.set("i", "<S-Tab>", function() return vim.fn.pumvisible() == 1 and "<C-p>" or "<S-Tab>" end, { expr = true })
 
+-- K shows the full pydoc page for the symbol under the cursor, which is what nvim's
+-- python ftplugin means K to do: it sets keywordprg to pydoc. The builtin K passes it
+-- <cword> though, so `heapq.heapify` would go in as `heapify` and find nothing.
+-- LSP hover moves to <Leader>K in python buffers (see lua/config/lsp.lua): for the
+-- stdlib it only carries a docstring when the function has pure-Python source, since
+-- typeshed stubs have none and pyright reads the .py sitting next to them, so
+-- C-implemented ones (math.sqrt, itertools.chain) come back as types only.
+local function pydoc(name)
+  if name == "" then return nil end
+  local py = vim.fn.executable("python") == 1 and "python" or "python3"
+  local res = vim.system({ py, "-m", "pydoc", name }, { text = true }):wait()
+  local out = res.stdout or ""
+  if res.code ~= 0 or out == "" or out:match("^No Python documentation found") then return nil end
+  return out
+end
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "python",
+  callback = function(ev)
+    vim.keymap.set("n", "K", function()
+      -- <cexpr> keeps the dotted path, <cword> is the fallback for a bare name.
+      local expr, word = vim.fn.expand("<cexpr>"), vim.fn.expand("<cword>")
+      local name = expr
+      local out = pydoc(expr)
+      if not out and word ~= expr then
+        name, out = word, pydoc(word)
+      end
+      if not out then
+        vim.notify("no pydoc for " .. (expr ~= "" and expr or "<nothing under the cursor>"), vim.log.levels.WARN)
+        return
+      end
+      vim.cmd("new")
+      local buf = vim.api.nvim_get_current_buf()
+      vim.api.nvim_buf_set_lines(buf, 0, -1, false, vim.split(out, "\n"))
+      vim.api.nvim_buf_set_name(buf, "pydoc://" .. name)
+      local bo = vim.bo[buf]
+      bo.buftype, bo.bufhidden, bo.swapfile, bo.modifiable, bo.modified = "nofile", "wipe", false, false, false
+      vim.api.nvim_win_set_cursor(0, { 1, 0 })
+      vim.keymap.set("n", "q", "<cmd>close<CR>", { buffer = buf, nowait = true })
+    end, { buffer = ev.buf, desc = "pydoc for the symbol under the cursor" })
+  end,
+})
+
 -- Looks ----------------------------------------------------------------------
 
 if vim.g.neovide then

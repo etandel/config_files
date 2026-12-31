@@ -51,7 +51,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
     vim.keymap.set('n', '<leader>G', vim.lsp.buf.declaration, opts)
     vim.keymap.set('n', '<leader>g', vim.lsp.buf.definition, opts)
     vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, opts)
-    vim.keymap.set('n', 'K', vim.lsp.buf.hover, opts)
+    -- Python buffers keep K for pydoc (see init.lua), so hover moves to <leader>K there.
+    vim.keymap.set('n', vim.bo[bufnr].filetype == "python" and '<leader>K' or 'K', vim.lsp.buf.hover, opts)
     vim.keymap.set('n', '<C-k>', vim.lsp.buf.signature_help, opts)
     vim.keymap.set('n', '<space>wl', function() print(vim.inspect(vim.lsp.buf.list_workspace_folders())) end, opts)
     vim.keymap.set('n', '<leader>D', vim.lsp.buf.type_definition, opts)
